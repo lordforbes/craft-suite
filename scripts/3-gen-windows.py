@@ -9,7 +9,8 @@ Compile it with Inno Setup 6.1 or later (phase 4):
 
 The installer is small: it holds no app. The page "Select Components" has a
 check box for each app, all on by default. After "Install", it downloads the
-selected apps from their GitHub releases, checks the SHA-256 of each file
+selected apps from their GitHub releases (an app with "default": false is
+unticked unless chosen, and is left out of "All apps"), checks the SHA-256 of each file
 (Inno Setup stops on a mismatch), and runs the installer of each app: the
 .msi files with msiexec (/passive: a progress bar, no questions), and the
 setup.exe of DriveCraft with /SILENT. Windows on Arm gets the arm64 build
@@ -54,7 +55,7 @@ def main():
             sys.exit(f"{app['name']} has no Windows x64 download.")
         components.append(
             f'Name: "{app["id"]}"; Description: "{iss(app["name"])} {app["version"]}: '
-            f'{iss(app["description"])}"; Types: full custom; '
+            f'{iss(app["description"])}"; Types: {"full custom" if app.get("default", True) else "custom"}; '
             f'ExtraDiskSpaceRequired: {win["x64"]["size"] * 3}'
         )
         ext = ".msi" if win["x64"]["file"].lower().endswith(".msi") else ".exe"
@@ -106,10 +107,10 @@ SolidCompression=yes
 SetupLogging=yes
 
 [Messages]
-WelcomeLabel2=This installs the open source Craft apps that you select:%n%n{rows}%n%nThe installer downloads each app from its GitHub release, and checks it before it installs it. Each app is the official release of its project, except DriveCraft, which comes from lordforbes/drivecraft (with Synology and QNAP NAS support). An app that is already installed is updated.
+WelcomeLabel2=This installs the open source Craft apps that you select:%n%n{rows}%n%nThe installer downloads each app from its GitHub release, and checks it before it installs it. Each app is the official release of its project, except DriveCraft, which comes from lordforbes/drivecraft (with Synology and QNAP NAS support). Flectar Mail is a pre-release, unticked unless you choose it. An app that is already installed is updated.
 
 [Types]
-Name: "full"; Description: "All apps"
+Name: "full"; Description: "The standard apps"
 Name: "custom"; Description: "Only the apps that I select"; Flags: iscustom
 
 [Components]

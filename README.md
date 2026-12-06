@@ -1,11 +1,12 @@
 # Craft Suite
 
-One installer for seven open source "Craft" office apps, on **macOS** and
+One installer for eight open source "Craft" office apps, on **macOS** and
 **Windows**. You select the apps to install.
 
 | App | What it does | From |
 |---|---|---|
 | MailCraft | Email (IMAP, JMAP, Gmail, Microsoft 365) | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft) |
+| Flectar Mail | Email, calendar and contacts; light and fast, with phone apps of its own. **Pre-release**: unticked unless you choose it. Needs macOS 14 or later | [flectar/mail](https://github.com/flectar/mail) |
 | WordCraft | Word processing (reads and writes .docx) | [storytold/wordcraft](https://github.com/storytold/wordcraft) |
 | DeckCraft | Presentations and slide shows | [storytold/deckcraft](https://github.com/storytold/deckcraft) |
 | GridCraft | Spreadsheets | [storytold/gridcraft](https://github.com/storytold/gridcraft) |
@@ -35,7 +36,9 @@ Get the installer for your computer from the
    before it installs it. A Windows on Arm PC gets the Arm build of each app
    that has one.
 
-Each app has its own entry in **Settings > Apps** to uninstall it. The
+Each app has its own entry in **Settings > Apps** to uninstall it.
+Flectar Mail installs for the signed-in user only (in `%LOCALAPPDATA%`): a
+deployment tool must run the installer as that user, not as SYSTEM. The
 installer itself installs nothing else.
 
 To install without questions (for example from a deployment tool):
@@ -57,7 +60,7 @@ CraftSuite-<version>-windows-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART 
 3. Select **Install**, and enter your password. The apps go into
    **Applications**. An app that is already there is replaced.
 
-The package contains all seven apps, so it installs without a
+The package contains all eight apps, so it installs without a
 connection.
 
 ## How it is built
@@ -78,7 +81,9 @@ The workflow also installs the Apple silicon package on a clean Mac and
 checks that each app is in Applications.
 
 To add or change an app, edit [apps.json](apps.json): the repository, and a
-regular expression for the file of each platform.
+regular expression for the file of each platform. `"prerelease": true` takes
+the newest release even when it is a pre-release, and `"default": false`
+leaves the app unticked unless it is chosen (on both installers; on Windows it is not in "The standard apps").
 
 ## Licences
 

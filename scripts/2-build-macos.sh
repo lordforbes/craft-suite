@@ -33,7 +33,7 @@ work="$root/build/macos-$arch"
 rm -rf "$work"
 mkdir -p "$work/downloads" "$work/payload" "$work/packages" "$work/resources"
 
-# One line per app: id, name, version, bundle, file, url, sha256, description.
+# One line per app: id, name, version, bundle, file, url, sha256, description, selected.
 python3 - "$resolved" "$arch" > "$work/apps.tsv" <<'EOF'
 import json, sys
 data = json.load(open(sys.argv[1]))
@@ -44,13 +44,14 @@ for app in data["apps"]:
     if not asset:
         sys.exit(f"{app['name']} has no macOS download for {arch}.")
     print("\t".join([app["id"], app["name"], app["version"], app["app_bundle"],
-                     asset["file"], asset["url"], asset["sha256"], app["description"]]))
+                     asset["file"], asset["url"], asset["sha256"], app["description"],
+                     "true" if app.get("default", True) else "false"]))
 EOF
 
 choices=""
 outline=""
 welcome_rows=""
-while IFS=$'\t' read -r id name version bundle file url sha description; do
+while IFS=$'\t' read -r id name version bundle file url sha description selected; do
   echo "== $name $version ($file)"
   curl -fsSL --retry 3 -o "$work/downloads/$file" "$url"
   echo "$sha  $work/downloads/$file" | shasum -a 256 -c - >/dev/null \
@@ -102,7 +103,7 @@ while IFS=$'\t' read -r id name version bundle file url sha description; do
     --identifier "io.github.lordforbes.craftsuite.$id" \
     --version "$version" "$work/packages/$id.pkg" >/dev/null
 
-  choices+="  <choice id=\"$id\" visible=\"true\" start_selected=\"true\" title=\"$name $version\" description=\"$description\">
+  choices+="  <choice id=\"$id\" visible=\"true\" start_selected=\"$selected\" title=\"$name $version\" description=\"$description\">
     <pkg-ref id=\"io.github.lordforbes.craftsuite.$id\"/>
   </choice>
   <pkg-ref id=\"io.github.lordforbes.craftsuite.$id\" version=\"$version\" onConclusion=\"none\">$id.pkg</pkg-ref>

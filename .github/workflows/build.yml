@@ -87,11 +87,19 @@ jobs:
         if: matrix.arch == 'arm64'
         run: |
           pkg=$(ls build/CraftSuite-*-macos-arm64.pkg)
-          sudo installer -pkg "$pkg" -target /
-          for app in MailCraft WordCraft DeckCraft GridCraft PdfCraft NoteCraft DriveCraft; do
-            test -d "/Applications/$app.app" || { echo "::error::$app.app is missing"; exit 1; }
-            v=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "/Applications/$app.app/Contents/Info.plist")
-            echo "OK  $app $v"
+          # Select every app, those unticked by default too.
+          python3 - > build/all-choices.plist <<'EOF'
+          import json, plistlib, sys
+          apps = json.load(open("build/resolved.json"))["apps"]
+          plistlib.dump([{"choiceIdentifier": a["id"], "choiceAttribute": "selected",
+                          "attributeSetting": 1} for a in apps], sys.stdout.buffer)
+          EOF
+          sudo installer -pkg "$pkg" -applyChoiceChangesXML build/all-choices.plist -target /
+          python3 -c 'import json; [print(a["app_bundle"]) for a in json.load(open("build/resolved.json"))["apps"]]' |
+          while IFS= read -r bundle; do
+            test -d "/Applications/$bundle" || { echo "::error::$bundle is missing"; exit 1; }
+            v=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "/Applications/$bundle/Contents/Info.plist")
+            echo "OK  $bundle $v"
           done
       - uses: actions/upload-artifact@v7
         with:

@@ -41,7 +41,14 @@ def main():
     resolved = []
     failed = False
     for app in apps:
-        release = gh_json(f"repos/{app['repo']}/releases/latest")
+        if app.get("prerelease"):
+            # The newest published release, pre-releases included.
+            releases = [r for r in gh_json(f"repos/{app['repo']}/releases?per_page=20") if not r["draft"]]
+            if not releases:
+                sys.exit(f"{app['name']}: {app['repo']} has no published release.")
+            release = releases[0]
+        else:
+            release = gh_json(f"repos/{app['repo']}/releases/latest")
         tag = release["tag_name"]
         entry = {
             "id": app["id"],
@@ -49,6 +56,7 @@ def main():
             "description": app["description"],
             "repo": app["repo"],
             "app_bundle": app["app_bundle"],
+            "default": app.get("default", True),
             "version": tag.lstrip("v"),
             "release_url": release["html_url"],
             "macos": {},

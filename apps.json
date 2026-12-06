@@ -1,5 +1,5 @@
 {
-  "_comment": "The apps of the Craft Suite installer. Each entry names the GitHub repository whose latest release is used, and a regular expression for each download. macOS: 'universal', or 'arm64' and 'x64'. Windows: 'x64' and, if the project builds it, 'arm64' (else Windows on Arm uses x64).",
+  "_comment": "The apps of the Craft Suite installer. Each entry names the GitHub repository whose latest release is used, and a regular expression for each download. macOS: 'universal', or 'arm64' and 'x64'. Windows: 'x64' and, if the project builds it, 'arm64' (else Windows on Arm uses x64). Optional: \"prerelease\": true takes the newest release even when it is a pre-release; \"default\": false leaves the app unticked unless chosen.",
   "apps": [
     {
       "id": "mailcraft",
@@ -13,6 +13,23 @@
       "windows": {
         "x64": "^mailcraft-[0-9.]+-windows-x64\\.msi$",
         "arm64": "^mailcraft-[0-9.]+-windows-arm64\\.msi$"
+      }
+    },
+    {
+      "id": "flectarmail",
+      "name": "Flectar Mail",
+      "description": "Email, calendar and contacts (IMAP, JMAP, CalDAV); pre-release",
+      "repo": "flectar/mail",
+      "app_bundle": "Flectar Mail.app",
+      "prerelease": true,
+      "default": false,
+      "macos": {
+        "arm64": "^flectar-mail-macos-arm64\\.dmg$",
+        "x64": "^flectar-mail-macos-x64\\.dmg$"
+      },
+      "windows": {
+        "x64": "^flectar-mail-windows-x64-setup\\.exe$",
+        "arm64": "^flectar-mail-windows-arm64-setup\\.exe$"
       }
     },
     {
