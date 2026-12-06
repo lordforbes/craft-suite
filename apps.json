@@ -5,7 +5,7 @@
       "id": "mailcraft",
       "name": "MailCraft",
       "description": "Email (IMAP, JMAP, Gmail, Microsoft 365)",
-      "repo": "UCSLabs/mailcraft",
+      "repo": "ZIDAN44/mailcraft",
       "app_bundle": "MailCraft.app",
       "macos": {
         "universal": "^mailcraft-[0-9.]+-macos-universal\\.dmg$"

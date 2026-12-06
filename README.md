@@ -5,7 +5,7 @@ One installer for six open source "Craft" office apps, on **macOS** and
 
 | App | What it does | From |
 |---|---|---|
-| MailCraft | Email (IMAP, JMAP, Gmail, Microsoft 365) | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft) |
+| MailCraft | Email (IMAP, JMAP, Gmail, Microsoft 365) | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft) |
 | DeckCraft | Presentations and slide shows | [storytold/deckcraft](https://github.com/storytold/deckcraft) |
 | GridCraft | Spreadsheets | [storytold/gridcraft](https://github.com/storytold/gridcraft) |
 | PdfCraft | PDF reader and editor | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) |
