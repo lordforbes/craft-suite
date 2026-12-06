@@ -88,7 +88,7 @@ jobs:
         run: |
           pkg=$(ls build/CraftSuite-*-macos-arm64.pkg)
           sudo installer -pkg "$pkg" -target /
-          for app in MailCraft DeckCraft GridCraft NoteCraft DriveCraft; do
+          for app in MailCraft DeckCraft GridCraft PdfCraft NoteCraft DriveCraft; do
             test -d "/Applications/$app.app" || { echo "::error::$app.app is missing"; exit 1; }
             v=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "/Applications/$app.app/Contents/Info.plist")
             echo "OK  $app $v"

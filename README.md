@@ -1,6 +1,6 @@
 # Craft Suite
 
-One installer for five open source "Craft" office apps, on **macOS** and
+One installer for six open source "Craft" office apps, on **macOS** and
 **Windows**. You select the apps to install.
 
 | App | What it does | From |
@@ -8,6 +8,7 @@ One installer for five open source "Craft" office apps, on **macOS** and
 | MailCraft | Email (IMAP, JMAP, Gmail, Microsoft 365) | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft) |
 | DeckCraft | Presentations and slide shows | [storytold/deckcraft](https://github.com/storytold/deckcraft) |
 | GridCraft | Spreadsheets | [storytold/gridcraft](https://github.com/storytold/gridcraft) |
+| PdfCraft | PDF reader and editor | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) |
 | NoteCraft | Notebooks (OneNote files) | [AlienTechSoftware/notecraft](https://github.com/AlienTechSoftware/notecraft) |
 | DriveCraft | Cloud and NAS sync, with Synology and QNAP support | [lordforbes/drivecraft](https://github.com/lordforbes/drivecraft) |
 
@@ -55,7 +56,7 @@ CraftSuite-<version>-windows-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART 
 3. Select **Install**, and enter your password. The apps go into
    **Applications**. An app that is already there is replaced.
 
-The package contains all five apps (about 500 MB), so it installs without a
+The package contains all six apps (about 700 MB), so it installs without a
 connection.
 
 ## How it is built

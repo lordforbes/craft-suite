@@ -7,7 +7,9 @@
       "description": "Email (IMAP, JMAP, Gmail, Microsoft 365)",
       "repo": "UCSLabs/mailcraft",
       "app_bundle": "MailCraft.app",
-      "macos": { "universal": "^mailcraft-[0-9.]+-macos-universal\\.dmg$" },
+      "macos": {
+        "universal": "^mailcraft-[0-9.]+-macos-universal\\.dmg$"
+      },
       "windows": {
         "x64": "^mailcraft-[0-9.]+-windows-x64\\.msi$",
         "arm64": "^mailcraft-[0-9.]+-windows-arm64\\.msi$"
@@ -19,7 +21,9 @@
       "description": "Presentations and slide shows",
       "repo": "storytold/deckcraft",
       "app_bundle": "DeckCraft.app",
-      "macos": { "universal": "^deckcraft-[0-9.]+-macos-universal\\.dmg$" },
+      "macos": {
+        "universal": "^deckcraft-[0-9.]+-macos-universal\\.dmg$"
+      },
       "windows": {
         "x64": "^deckcraft-[0-9.]+-windows-x64\\.msi$",
         "arm64": "^deckcraft-[0-9.]+-windows-arm64\\.msi$"
@@ -31,10 +35,26 @@
       "description": "Spreadsheets",
       "repo": "storytold/gridcraft",
       "app_bundle": "GridCraft.app",
-      "macos": { "universal": "^gridcraft-[0-9.]+-macos-universal\\.dmg$" },
+      "macos": {
+        "universal": "^gridcraft-[0-9.]+-macos-universal\\.dmg$"
+      },
       "windows": {
         "x64": "^gridcraft-[0-9.]+-windows-x64\\.msi$",
         "arm64": "^gridcraft-[0-9.]+-windows-arm64\\.msi$"
+      }
+    },
+    {
+      "id": "pdfcraft",
+      "name": "PdfCraft",
+      "description": "PDF reader and editor",
+      "repo": "storytold/pdfcraft",
+      "app_bundle": "PdfCraft.app",
+      "macos": {
+        "universal": "^pdfcraft-[0-9.]+-macos-universal\\.dmg$"
+      },
+      "windows": {
+        "x64": "^pdfcraft-[0-9.]+-windows-x64\\.msi$",
+        "arm64": "^pdfcraft-[0-9.]+-windows-arm64\\.msi$"
       }
     },
     {
@@ -47,7 +67,9 @@
         "arm64": "^NoteCraft-[0-9.]+-macos-aarch64\\.dmg$",
         "x64": "^NoteCraft-[0-9.]+-macos-x86_64\\.dmg$"
       },
-      "windows": { "x64": "^notecraft-[0-9.]+-windows-x64\\.msi$" }
+      "windows": {
+        "x64": "^notecraft-[0-9.]+-windows-x64\\.msi$"
+      }
     },
     {
       "id": "drivecraft",
