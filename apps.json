@@ -24,12 +24,12 @@
       "prerelease": true,
       "default": false,
       "macos": {
-        "arm64": "^flectar-mail-macos-arm64\\.dmg$",
-        "x64": "^flectar-mail-macos-x64\\.dmg$"
+        "arm64": "^flectar-mail-[0-9A-Za-z.-]+-macos-arm64\\.dmg$",
+        "x64": "^flectar-mail-[0-9A-Za-z.-]+-macos-x64\\.dmg$"
       },
       "windows": {
-        "x64": "^flectar-mail-windows-x64-setup\\.exe$",
-        "arm64": "^flectar-mail-windows-arm64-setup\\.exe$"
+        "x64": "^flectar-mail-[0-9A-Za-z.-]+-windows-x64-setup\\.exe$",
+        "arm64": "^flectar-mail-[0-9A-Za-z.-]+-windows-arm64-setup\\.exe$"
       }
     },
     {
