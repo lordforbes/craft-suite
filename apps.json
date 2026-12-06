@@ -16,6 +16,20 @@
       }
     },
     {
+      "id": "wordcraft",
+      "name": "WordCraft",
+      "description": "Word processing (.docx)",
+      "repo": "storytold/wordcraft",
+      "app_bundle": "WordCraft.app",
+      "macos": {
+        "universal": "^wordcraft-[0-9.]+-macos-universal\\.dmg$"
+      },
+      "windows": {
+        "x64": "^wordcraft-[0-9.]+-windows-x64\\.msi$",
+        "arm64": "^wordcraft-[0-9.]+-windows-arm64\\.msi$"
+      }
+    },
+    {
       "id": "deckcraft",
       "name": "DeckCraft",
       "description": "Presentations and slide shows",
